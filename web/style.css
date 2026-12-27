@@ -1,0 +1,67 @@
+@font-face{font-family:Vazir;src:url(fonts/Vazir-Regular.woff2)}
+@font-face{font-family:Vazir;src:url(fonts/Vazir-Bold.woff2);font-weight:bold}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#60e4ef;--border:#2c2644;--ink:#f4f1ff;--muted:#b3adc9;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1b1330,transparent 58%),#0a0814;color:var(--ink);font:15px/1.55 Vazir,Arial,sans-serif;min-height:100vh}
+header{background:#0d0a19cc;border-bottom:1px solid var(--border)}
+nav,main{max-width:1280px;width:92%;margin:auto}
+nav,.brand,.intro,.bar,footer,.setting{display:flex;align-items:center;gap:12px}
+nav{height:72px}
+.brand{font:bold 20px var(--mono);letter-spacing:-.8px;margin-inline-end:auto}
+.brand svg,h3,small,#status,.value,.bar button{color:var(--a)}
+.brand span{color:#9990b5;font-weight:400;font-size:15px;letter-spacing:0}
+button{color:var(--ink);border:1px solid #49415f;border-radius:8px;background:#1a162b;padding:7px 17px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--a);filter:brightness(1.12)}
+#csv{background:var(--a);border-color:transparent;color:#0b0a15;font-weight:bold}
+.intro,footer,.bar,.setting{justify-content:space-between}
+.intro{padding:30px 0 26px}
+small,.tick,#mode,#status{font:600 12px var(--mono);letter-spacing:1px;white-space:pre}
+h1{font:700 clamp(38px,4.2vw,60px)/1.1 var(--mono);letter-spacing:-3px;margin:9px 0 7px;text-align:left}
+[dir=rtl] h1,[dir=rtl] #domain{text-align:right}
+h1:after{content:"";display:inline-block;width:.35em;height:.78em;background:var(--a);margin-left:.16em}
+p,h2,h3{margin:0}
+#question{font-size:18px;color:#c7c1dc}
+#mode{color:var(--a);border:1px solid color-mix(in srgb,var(--a) 35%,transparent);padding:9px 13px;border-radius:40px;background:color-mix(in srgb,var(--a) 5%,transparent)}
+.work{display:grid;grid-template-columns: minmax(270px,26%) 1fr;gap:18px}
+aside,article,#metrics{border-radius:16px;border:1px solid var(--border);background:#121021}
+aside{padding:21px 23px;display:flex;flex-direction:column;gap:21px}
+h2{font-size:17px}
+.bar button{background:none;border:none;padding:0;font-size:14px}
+label{display:block;margin-bottom:20px}
+label:last-child{margin-bottom:0}
+.value{font:600 14px var(--mono)}
+input[type=range]{accent-color:var(--a);width:100%;margin:12px 0 0;cursor:pointer;height:15px}
+.tip{margin-top:auto;border-radius:11px;background:#1e1932;padding:16px}
+h3{font-size:15px;margin-bottom:6px}
+.tip p{color:#d1cbe3;font-size:14px;line-height:1.75}
+.results{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:14px}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0}
+.stat{padding:0 22px;color:var(--muted);font-size:14px}
+.stat+.stat{border-inline-start:1px solid var(--border)}
+strong{display:block;color:var(--ink);font:700 29px/1.25 var(--mono);margin-top:4px;letter-spacing:-1px}
+.stat:first-child strong{color:var(--a)}
+#plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{min-width:0;padding:16px 19px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+article.wide{grid-column:span 2}
+.tick{color:var(--muted);letter-spacing:0;font-weight:400}
+canvas{display:block;width:100%;height:130px;direction:ltr}
+.wide canvas{height:151px}
+#plots.images article:not(.wide) canvas{height:212px}
+#plots.images .wide canvas{height:100px}
+footer{padding:17px 0 26px;color:var(--muted);font-size:13px}
+#status{letter-spacing:0}
+[lang=fa] :is(#mode,#status){font:14px Vazir;letter-spacing:0}
+[lang=fa] strong{direction:ltr;text-align:right}
+[lang=fa] .brand{margin-inline-end:0;margin-left:auto}
+@media(max-width:940px){
+.work{grid-template-columns:1fr}#sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+label{margin-bottom:0}.intro{padding:20px 0}#mode{display:none}
+}
+@media(max-width:680px){
+#sliders,#plots{grid-template-columns:1fr}article.wide{grid-column:span 1}
+.brand span{display:none}.brand{gap:4px;font-size:17px}nav{gap:6px;height:60px}button{padding:6px 11px}
+#question{font-size:16px}.stat{padding:0 8px;font-size:12px}strong{font-size:21px}
+.stat{display:flex;flex-direction:column;justify-content:space-between}
+article{padding:13px}h2{font-size:15px}.tick{font-size:10px}
+footer{flex-direction:column;align-items:start}
+}

@@ -1,0 +1,41 @@
+{
+  "name": "StrandScope",
+  "accent": "#ae89ff",
+  "domain": "02   /   IMAGE   +   CV",
+  "title": "When does a dark spot count as a root?|چه زمانی یک لکهٔ تیره را ریشه به‌حساب می‌آوریم؟",
+  "metrics": [
+    "Objects kept|تعداد لکه‌ها",
+    "Objects / cm²|لکه در سانتی‌متر مربع",
+    "Area covered · %|پوشش سطح · ٪"
+  ],
+  "controls": {
+    "threshold": [
+      "Dark cutoff|آستانهٔ تیرگی",
+      20,
+      200,
+      1,
+      "/ 255"
+    ],
+    "minimum": [
+      "Minimum size|کمترین مساحت",
+      1,
+      80,
+      1,
+      "px"
+    ],
+    "area": [
+      "Crop area|مساحت قاب",
+      10,
+      500,
+      5,
+      "mm²"
+    ]
+  },
+  "hint": "The demo contains 96 simulated roots. Set the minimum size to 1 pixel and see why specks inflate the count.|نمونه ۹۶ ریشهٔ مصنوعی دارد. حداقل مساحت را به یک پیکسل برسان تا ببینی ذرات ریز چطور شمارش را تغییر می‌دهند.",
+  "charts": [
+    "Grayscale crop|تصویر خاکستری",
+    "Detected objects|لکه‌های شناسایی‌شده",
+    "Object size distribution|توزیع مساحت لکه‌ها"
+  ],
+  "extra": "Use non-identifying images. Density depends on the physical area of the central 3∶2 crop.|از تصاویر بدون اطلاعات هویتی استفاده کن. تراکم به مساحت واقعی برش مرکزی ۳ به ۲ وابسته است."
+}
